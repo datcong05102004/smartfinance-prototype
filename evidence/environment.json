@@ -1,0 +1,12 @@
+{
+  "OS": "Microsoft Windows 11 Home Single Language",
+  "CPU": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+  "LogicalProcessors": 12,
+  "RAM_GiB": 31.8,
+  "Docker": "29.7.2",
+  "DockerLinuxMemoryGiB": 15.52,
+  "MySQL": "8.0.46",
+  "Measurement": "Windows client -> localhost HTTP -> Nginx -> two Linux Core containers -> MySQL Primary",
+  "Database": "104 synthetic users; independent wallets; opening balance 1000000 VND",
+  "Caveats": "Single host; no TLS; no AI provider; no replica; P13 seam only"
+}

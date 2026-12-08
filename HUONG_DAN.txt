@@ -1,0 +1,72 @@
+SMARTFINANCE - PROTOTYPE CHUONG 5, v1.0.0
+
+1. Chạy sản phẩm
+Yêu cầu Docker Desktop (Linux containers). Bản ZIP đã kèm frontend/dist.
+Mở terminal trong thư mục này, chạy:
+  docker compose up -d --build
+Mở http://127.0.0.1:18085
+Tài khoản dữ liệu mẫu: demo104@smartfinance.test / Demo@12345
+Tài khoản demo1..demo104 có cùng mật khẩu, chỉ dành cho môi trường cục bộ.
+Dừng dịch vụ mà giữ dữ liệu:
+  docker compose down
+Không dùng tùy chọn xóa volume nếu muốn giữ lịch sử thử nghiệm.
+
+2. Phạm vi
+Đã hiện thực thu/chi, lọc/phân trang lịch sử, xác thực JWT, kiểm tra quyền ví,
+khóa dòng MySQL, khóa chống trùng, tổng hợp tháng, context_version và Redis cache.
+Hai Core dùng chung MySQL, Nginx cân bằng tải. P13 chỉ có điểm tích hợp ghi
+thông báo sau commit; chưa có ngân sách/mục tiêu/email hoàn chỉnh. Không có
+chatbot hoặc kết nối nhà cung cấp AI, import, scan hóa đơn, chuyển khoản.
+
+3. Xây dựng lại giao diện
+Yêu cầu Node.js 20.19+ hoặc 22.12+.
+  cd frontend
+  npm ci
+  npm run build
+  cd ..
+
+4. Kiểm thử
+Cài công cụ trên máy sinh tải (Python 3.11+):
+  python -m pip install httpx pymysql cryptography playwright
+  python -m playwright install chromium
+PowerShell, bật điểm thử lỗi chỉ trong môi trường thử nghiệm:
+  $env:ENABLE_TEST_HOOKS='1'
+  docker compose up -d
+  python tests/verify.py
+  python tests/load.py
+  python tests/resilience.py
+  python tests/ui.py
+Chạy lại UI test trên DB đã có giao dịch làm tăng số lượng lịch sử; dùng
+trạng thái dữ liệu mới nếu muốn lặp chính xác ảnh minh họa. Không xóa dữ liệu
+của người dùng khác. Ca kiểm thử verify dùng snapshot tương đối và có thể lặp.
+Sau kiểm thử, tắt điểm thử lỗi:
+  $env:ENABLE_TEST_HOOKS='0'
+  docker compose up -d
+
+5. Sản phẩm và minh chứng
+core/main.py: Router, schema request, xác thực đầu vào.
+core/services.py: TransactionService, WalletService, SummaryWriter,
+ContextVersionService và PostTransactionCoordinator.
+core/repository.py: truy cập CSDL trong connection do Service cấp.
+core/db.py và schema.sql: mô hình và DDL MySQL của prototype.
+core/seed.py: 104 tài khoản/ví giả lập, số dư đầu 1.000.000 VND.
+frontend/src.jsx: giao diện React; frontend/dist: bản dựng để chạy demo.
+tests/: mã kiểm thử tích hợp, tải, lỗi Redis và UI.
+evidence/: JSON kết quả, CSV mẫu đo, log, ảnh và môi trường thực nghiệm.
+SHA256SUMS.txt: danh sách băm tệp để đối chiếu phiên bản bàn giao.
+
+6. Giới hạn môi trường
+Cổng web, MySQL, Redis chỉ bind 127.0.0.1 trên máy chủ. Cấu hình dùng mật khẩu
+và khóa JWT mẫu, HTTP localhost, salt mật khẩu cố định cho dữ liệu giả lập.
+Không triển khai bản cấu hình này lên Internet. Đợt thử không kiểm chứng TLS,
+brute-force lockout, refresh token, backup, replica hay độ sẵn sàng theo tháng.
+Việc giữ tác vụ hậu xử lý trong tiến trình không bảo đảm tác vụ tồn tại qua crash.
+Idempotency key được giữ trong prototype; chưa có tác vụ dọn 7 ngày như thiết kế
+đầy đủ. Số dư âm được cho phép trong phạm vi mẫu vì chưa có quy tắc cấm từ SRS.
+
+7. Nguồn thiết kế kỹ thuật
+Hồ sơ SmartFinance: SRS V2.0, quy trình P09/P13, Chương 3-4 của báo cáo.
+SQLAlchemy transaction: https://docs.sqlalchemy.org/en/20/core/connections.html
+FastAPI background tasks: https://fastapi.tiangolo.com/tutorial/background-tasks/
+Mã nguồn được OpenAI Codex hỗ trợ tạo và chạy thử theo yêu cầu của người dùng.
+Nhóm cần đọc, hiểu, rà soát và nhận trách nhiệm sản phẩm trước khi nộp.

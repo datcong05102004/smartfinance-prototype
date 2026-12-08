@@ -1,0 +1,817 @@
+{
+  "local_time": "2026-12-07T21:34:01.163525+07:00",
+  "base_url": "http://127.0.0.1:18085/api/v1/",
+  "instances_observed": [
+    "core1",
+    "core2"
+  ],
+  "passed": 11,
+  "total": 11,
+  "cases": [
+    {
+      "case": "TC01 Thu 500000",
+      "passed": true,
+      "details": {
+        "before": {
+          "balance": "1000000.00",
+          "count": 0,
+          "delta": "0.00",
+          "version": 0,
+          "summary": {
+            "inc": "0.00",
+            "exp": "0.00",
+            "n": "0"
+          },
+          "keys": 0
+        },
+        "after": {
+          "balance": "1500000.00",
+          "count": 1,
+          "delta": "500000.00",
+          "version": 1,
+          "summary": {
+            "inc": "500000.00",
+            "exp": "0.00",
+            "n": "1"
+          },
+          "keys": 1
+        },
+        "response": {
+          "transaction_id": 1,
+          "balance_after": "1500000.00",
+          "context_version": 1,
+          "replayed": false
+        }
+      },
+      "duration_ms": 145.51
+    },
+    {
+      "case": "TC02 Chi 150000",
+      "passed": true,
+      "details": {
+        "before": {
+          "balance": "1500000.00",
+          "count": 1,
+          "delta": "500000.00",
+          "version": 1,
+          "summary": {
+            "inc": "500000.00",
+            "exp": "0.00",
+            "n": "1"
+          },
+          "keys": 1
+        },
+        "after": {
+          "balance": "1350000.00",
+          "count": 2,
+          "delta": "350000.00",
+          "version": 2,
+          "summary": {
+            "inc": "500000.00",
+            "exp": "150000.00",
+            "n": "2"
+          },
+          "keys": 2
+        },
+        "response": {
+          "transaction_id": 2,
+          "balance_after": "1350000.00",
+          "context_version": 2,
+          "replayed": false
+        }
+      },
+      "duration_ms": 138.23
+    },
+    {
+      "case": "TC03 Du lieu khong hop le",
+      "passed": true,
+      "details": {
+        "statuses": [
+          422,
+          422,
+          422,
+          422,
+          422
+        ],
+        "database_unchanged": true
+      },
+      "duration_ms": 157.98
+    },
+    {
+      "case": "TC04 Phan quyen",
+      "passed": true,
+      "details": {
+        "cross_user_write": 404,
+        "cross_user_read_count": 0,
+        "unauthenticated": 401
+      },
+      "duration_ms": 114.35
+    },
+    {
+      "case": "TC05 Gui lai va xung dot noi dung",
+      "passed": true,
+      "details": {
+        "statuses": [
+          201,
+          200,
+          409
+        ],
+        "same_transaction_id": true,
+        "before": {
+          "balance": "1350000.00",
+          "count": 2,
+          "delta": "350000.00",
+          "version": 2,
+          "summary": {
+            "inc": "500000.00",
+            "exp": "150000.00",
+            "n": "2"
+          },
+          "keys": 2
+        },
+        "after": {
+          "balance": "1250000.00",
+          "count": 3,
+          "delta": "250000.00",
+          "version": 3,
+          "summary": {
+            "inc": "500000.00",
+            "exp": "250000.00",
+            "n": "3"
+          },
+          "keys": 3
+        }
+      },
+      "duration_ms": 123.34
+    },
+    {
+      "case": "TC06 Rollback tai 3 diem",
+      "passed": true,
+      "details": [
+        {
+          "fault": "after_insert",
+          "rolled_back": true,
+          "retry_status": 201
+        },
+        {
+          "fault": "after_summary",
+          "rolled_back": true,
+          "retry_status": 201
+        },
+        {
+          "fault": "after_version",
+          "rolled_back": true,
+          "retry_status": 201
+        }
+      ],
+      "duration_ms": 425.62
+    },
+    {
+      "case": "TC07 100 giao dich khac khoa dong thoi cung vi",
+      "passed": true,
+      "details": {
+        "requests": 100,
+        "created": 100,
+        "expected_delta": "50000",
+        "before": {
+          "balance": "1000000.00",
+          "count": 0,
+          "delta": "0.00",
+          "version": 0,
+          "summary": {
+            "inc": "0.00",
+            "exp": "0.00",
+            "n": "0"
+          },
+          "keys": 0
+        },
+        "after": {
+          "balance": "1050000.00",
+          "count": 100,
+          "delta": "50000.00",
+          "version": 100,
+          "summary": {
+            "inc": "100000.00",
+            "exp": "50000.00",
+            "n": "100"
+          },
+          "keys": 100
+        }
+      },
+      "duration_ms": 2247.28
+    },
+    {
+      "case": "TC07b 100 yeu cau cung khoa dong thoi",
+      "passed": true,
+      "details": {
+        "requests": 100,
+        "created": 1,
+        "replayed": 99,
+        "unique_transaction_ids": 1,
+        "before": {
+          "balance": "1050000.00",
+          "count": 100,
+          "delta": "50000.00",
+          "version": 100,
+          "summary": {
+            "inc": "100000.00",
+            "exp": "50000.00",
+            "n": "100"
+          },
+          "keys": 100
+        },
+        "after": {
+          "balance": "1049000.00",
+          "count": 101,
+          "delta": "49000.00",
+          "version": 101,
+          "summary": {
+            "inc": "100000.00",
+            "exp": "51000.00",
+            "n": "101"
+          },
+          "keys": 101
+        }
+      },
+      "duration_ms": 2494.21
+    },
+    {
+      "case": "TC08 100 luot doc ngu canh sau commit",
+      "passed": true,
+      "details": {
+        "initial_version": 0,
+        "cache_hit_observed": true,
+        "fresh_reads": 100,
+        "stale_reads": 0,
+        "samples": [
+          {
+            "transaction_id": 111,
+            "version": 1,
+            "balance": "999999.00"
+          },
+          {
+            "transaction_id": 112,
+            "version": 2,
+            "balance": "999998.00"
+          },
+          {
+            "transaction_id": 113,
+            "version": 3,
+            "balance": "999997.00"
+          },
+          {
+            "transaction_id": 114,
+            "version": 4,
+            "balance": "999996.00"
+          },
+          {
+            "transaction_id": 115,
+            "version": 5,
+            "balance": "999995.00"
+          },
+          {
+            "transaction_id": 116,
+            "version": 6,
+            "balance": "999994.00"
+          },
+          {
+            "transaction_id": 117,
+            "version": 7,
+            "balance": "999993.00"
+          },
+          {
+            "transaction_id": 118,
+            "version": 8,
+            "balance": "999992.00"
+          },
+          {
+            "transaction_id": 119,
+            "version": 9,
+            "balance": "999991.00"
+          },
+          {
+            "transaction_id": 120,
+            "version": 10,
+            "balance": "999990.00"
+          },
+          {
+            "transaction_id": 121,
+            "version": 11,
+            "balance": "999989.00"
+          },
+          {
+            "transaction_id": 122,
+            "version": 12,
+            "balance": "999988.00"
+          },
+          {
+            "transaction_id": 123,
+            "version": 13,
+            "balance": "999987.00"
+          },
+          {
+            "transaction_id": 124,
+            "version": 14,
+            "balance": "999986.00"
+          },
+          {
+            "transaction_id": 125,
+            "version": 15,
+            "balance": "999985.00"
+          },
+          {
+            "transaction_id": 126,
+            "version": 16,
+            "balance": "999984.00"
+          },
+          {
+            "transaction_id": 127,
+            "version": 17,
+            "balance": "999983.00"
+          },
+          {
+            "transaction_id": 128,
+            "version": 18,
+            "balance": "999982.00"
+          },
+          {
+            "transaction_id": 129,
+            "version": 19,
+            "balance": "999981.00"
+          },
+          {
+            "transaction_id": 130,
+            "version": 20,
+            "balance": "999980.00"
+          },
+          {
+            "transaction_id": 131,
+            "version": 21,
+            "balance": "999979.00"
+          },
+          {
+            "transaction_id": 132,
+            "version": 22,
+            "balance": "999978.00"
+          },
+          {
+            "transaction_id": 133,
+            "version": 23,
+            "balance": "999977.00"
+          },
+          {
+            "transaction_id": 134,
+            "version": 24,
+            "balance": "999976.00"
+          },
+          {
+            "transaction_id": 135,
+            "version": 25,
+            "balance": "999975.00"
+          },
+          {
+            "transaction_id": 136,
+            "version": 26,
+            "balance": "999974.00"
+          },
+          {
+            "transaction_id": 137,
+            "version": 27,
+            "balance": "999973.00"
+          },
+          {
+            "transaction_id": 138,
+            "version": 28,
+            "balance": "999972.00"
+          },
+          {
+            "transaction_id": 139,
+            "version": 29,
+            "balance": "999971.00"
+          },
+          {
+            "transaction_id": 140,
+            "version": 30,
+            "balance": "999970.00"
+          },
+          {
+            "transaction_id": 141,
+            "version": 31,
+            "balance": "999969.00"
+          },
+          {
+            "transaction_id": 142,
+            "version": 32,
+            "balance": "999968.00"
+          },
+          {
+            "transaction_id": 143,
+            "version": 33,
+            "balance": "999967.00"
+          },
+          {
+            "transaction_id": 144,
+            "version": 34,
+            "balance": "999966.00"
+          },
+          {
+            "transaction_id": 145,
+            "version": 35,
+            "balance": "999965.00"
+          },
+          {
+            "transaction_id": 146,
+            "version": 36,
+            "balance": "999964.00"
+          },
+          {
+            "transaction_id": 147,
+            "version": 37,
+            "balance": "999963.00"
+          },
+          {
+            "transaction_id": 148,
+            "version": 38,
+            "balance": "999962.00"
+          },
+          {
+            "transaction_id": 149,
+            "version": 39,
+            "balance": "999961.00"
+          },
+          {
+            "transaction_id": 150,
+            "version": 40,
+            "balance": "999960.00"
+          },
+          {
+            "transaction_id": 151,
+            "version": 41,
+            "balance": "999959.00"
+          },
+          {
+            "transaction_id": 152,
+            "version": 42,
+            "balance": "999958.00"
+          },
+          {
+            "transaction_id": 153,
+            "version": 43,
+            "balance": "999957.00"
+          },
+          {
+            "transaction_id": 154,
+            "version": 44,
+            "balance": "999956.00"
+          },
+          {
+            "transaction_id": 155,
+            "version": 45,
+            "balance": "999955.00"
+          },
+          {
+            "transaction_id": 156,
+            "version": 46,
+            "balance": "999954.00"
+          },
+          {
+            "transaction_id": 157,
+            "version": 47,
+            "balance": "999953.00"
+          },
+          {
+            "transaction_id": 158,
+            "version": 48,
+            "balance": "999952.00"
+          },
+          {
+            "transaction_id": 159,
+            "version": 49,
+            "balance": "999951.00"
+          },
+          {
+            "transaction_id": 160,
+            "version": 50,
+            "balance": "999950.00"
+          },
+          {
+            "transaction_id": 161,
+            "version": 51,
+            "balance": "999949.00"
+          },
+          {
+            "transaction_id": 162,
+            "version": 52,
+            "balance": "999948.00"
+          },
+          {
+            "transaction_id": 163,
+            "version": 53,
+            "balance": "999947.00"
+          },
+          {
+            "transaction_id": 164,
+            "version": 54,
+            "balance": "999946.00"
+          },
+          {
+            "transaction_id": 165,
+            "version": 55,
+            "balance": "999945.00"
+          },
+          {
+            "transaction_id": 166,
+            "version": 56,
+            "balance": "999944.00"
+          },
+          {
+            "transaction_id": 167,
+            "version": 57,
+            "balance": "999943.00"
+          },
+          {
+            "transaction_id": 168,
+            "version": 58,
+            "balance": "999942.00"
+          },
+          {
+            "transaction_id": 169,
+            "version": 59,
+            "balance": "999941.00"
+          },
+          {
+            "transaction_id": 170,
+            "version": 60,
+            "balance": "999940.00"
+          },
+          {
+            "transaction_id": 171,
+            "version": 61,
+            "balance": "999939.00"
+          },
+          {
+            "transaction_id": 172,
+            "version": 62,
+            "balance": "999938.00"
+          },
+          {
+            "transaction_id": 173,
+            "version": 63,
+            "balance": "999937.00"
+          },
+          {
+            "transaction_id": 174,
+            "version": 64,
+            "balance": "999936.00"
+          },
+          {
+            "transaction_id": 175,
+            "version": 65,
+            "balance": "999935.00"
+          },
+          {
+            "transaction_id": 176,
+            "version": 66,
+            "balance": "999934.00"
+          },
+          {
+            "transaction_id": 177,
+            "version": 67,
+            "balance": "999933.00"
+          },
+          {
+            "transaction_id": 178,
+            "version": 68,
+            "balance": "999932.00"
+          },
+          {
+            "transaction_id": 179,
+            "version": 69,
+            "balance": "999931.00"
+          },
+          {
+            "transaction_id": 180,
+            "version": 70,
+            "balance": "999930.00"
+          },
+          {
+            "transaction_id": 181,
+            "version": 71,
+            "balance": "999929.00"
+          },
+          {
+            "transaction_id": 182,
+            "version": 72,
+            "balance": "999928.00"
+          },
+          {
+            "transaction_id": 183,
+            "version": 73,
+            "balance": "999927.00"
+          },
+          {
+            "transaction_id": 184,
+            "version": 74,
+            "balance": "999926.00"
+          },
+          {
+            "transaction_id": 185,
+            "version": 75,
+            "balance": "999925.00"
+          },
+          {
+            "transaction_id": 186,
+            "version": 76,
+            "balance": "999924.00"
+          },
+          {
+            "transaction_id": 187,
+            "version": 77,
+            "balance": "999923.00"
+          },
+          {
+            "transaction_id": 188,
+            "version": 78,
+            "balance": "999922.00"
+          },
+          {
+            "transaction_id": 189,
+            "version": 79,
+            "balance": "999921.00"
+          },
+          {
+            "transaction_id": 190,
+            "version": 80,
+            "balance": "999920.00"
+          },
+          {
+            "transaction_id": 191,
+            "version": 81,
+            "balance": "999919.00"
+          },
+          {
+            "transaction_id": 192,
+            "version": 82,
+            "balance": "999918.00"
+          },
+          {
+            "transaction_id": 193,
+            "version": 83,
+            "balance": "999917.00"
+          },
+          {
+            "transaction_id": 194,
+            "version": 84,
+            "balance": "999916.00"
+          },
+          {
+            "transaction_id": 195,
+            "version": 85,
+            "balance": "999915.00"
+          },
+          {
+            "transaction_id": 196,
+            "version": 86,
+            "balance": "999914.00"
+          },
+          {
+            "transaction_id": 197,
+            "version": 87,
+            "balance": "999913.00"
+          },
+          {
+            "transaction_id": 198,
+            "version": 88,
+            "balance": "999912.00"
+          },
+          {
+            "transaction_id": 199,
+            "version": 89,
+            "balance": "999911.00"
+          },
+          {
+            "transaction_id": 200,
+            "version": 90,
+            "balance": "999910.00"
+          },
+          {
+            "transaction_id": 201,
+            "version": 91,
+            "balance": "999909.00"
+          },
+          {
+            "transaction_id": 202,
+            "version": 92,
+            "balance": "999908.00"
+          },
+          {
+            "transaction_id": 203,
+            "version": 93,
+            "balance": "999907.00"
+          },
+          {
+            "transaction_id": 204,
+            "version": 94,
+            "balance": "999906.00"
+          },
+          {
+            "transaction_id": 205,
+            "version": 95,
+            "balance": "999905.00"
+          },
+          {
+            "transaction_id": 206,
+            "version": 96,
+            "balance": "999904.00"
+          },
+          {
+            "transaction_id": 207,
+            "version": 97,
+            "balance": "999903.00"
+          },
+          {
+            "transaction_id": 208,
+            "version": 98,
+            "balance": "999902.00"
+          },
+          {
+            "transaction_id": 209,
+            "version": 99,
+            "balance": "999901.00"
+          },
+          {
+            "transaction_id": 210,
+            "version": 100,
+            "balance": "999900.00"
+          }
+        ]
+      },
+      "duration_ms": 3380.78
+    },
+    {
+      "case": "TC09 Diem tich hop P13 sau commit",
+      "passed": true,
+      "details": {
+        "transaction_id": 211,
+        "coordinator_marker_found": true,
+        "scope": "P13 seam only; not budget/goal/email"
+      },
+      "duration_ms": 150.86
+    },
+    {
+      "case": "DB Doi soat lich su so du tong hop version va khoa",
+      "passed": true,
+      "details": [
+        {
+          "uid": 101,
+          "snapshot": {
+            "balance": "1249996.00",
+            "count": 7,
+            "delta": "249996.00",
+            "version": 7,
+            "summary": {
+              "inc": "500000.00",
+              "exp": "250004.00",
+              "n": "7"
+            },
+            "keys": 7
+          },
+          "balance_error": "0.00"
+        },
+        {
+          "uid": 102,
+          "snapshot": {
+            "balance": "999900.00",
+            "count": 100,
+            "delta": "-100.00",
+            "version": 100,
+            "summary": {
+              "inc": "0.00",
+              "exp": "100.00",
+              "n": "100"
+            },
+            "keys": 100
+          },
+          "balance_error": "0.00"
+        },
+        {
+          "uid": 103,
+          "snapshot": {
+            "balance": "1049000.00",
+            "count": 101,
+            "delta": "49000.00",
+            "version": 101,
+            "summary": {
+              "inc": "100000.00",
+              "exp": "51000.00",
+              "n": "101"
+            },
+            "keys": 101
+          },
+          "balance_error": "0.00"
+        }
+      ],
+      "duration_ms": 197.73
+    }
+  ]
+}

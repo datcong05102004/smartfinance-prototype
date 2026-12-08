@@ -1,0 +1,56 @@
+{
+  "local_start": "2026-12-07T21:34:49.230458+07:00",
+  "warmup_seconds": 60,
+  "runs": [
+    {
+      "run": 1,
+      "configured_seconds": 60,
+      "actual_seconds_including_drain": 61.05,
+      "vus": 100,
+      "think_time_seconds": 1,
+      "requests": 5672,
+      "successes": 5672,
+      "errors": 0,
+      "p50_ms": 55.722,
+      "p95_ms": 119.069,
+      "p99_ms": 196.648,
+      "throughput_rps": 92.91,
+      "kb01_pass": true
+    },
+    {
+      "run": 2,
+      "configured_seconds": 60,
+      "actual_seconds_including_drain": 61.11,
+      "vus": 100,
+      "think_time_seconds": 1,
+      "requests": 5681,
+      "successes": 5681,
+      "errors": 0,
+      "p50_ms": 53.579,
+      "p95_ms": 117.921,
+      "p99_ms": 160.767,
+      "throughput_rps": 92.97,
+      "kb01_pass": true
+    },
+    {
+      "run": 3,
+      "configured_seconds": 60,
+      "actual_seconds_including_drain": 61.05,
+      "vus": 100,
+      "think_time_seconds": 1,
+      "requests": 5689,
+      "successes": 5689,
+      "errors": 0,
+      "p50_ms": 53.142,
+      "p95_ms": 101.929,
+      "p99_ms": 151.235,
+      "throughput_rps": 93.18,
+      "kb01_pass": true
+    }
+  ],
+  "post_load_reconciliation": {
+    "wallets": 100,
+    "errors": []
+  },
+  "scope": "Local Docker single host, 100 active users, independent wallets, HTTP localhost through Nginx. Does not establish production capacity or 99% monthly availability."
+}

@@ -1,0 +1,50 @@
+{
+  "redis_stopped": true,
+  "successful_writes": 10,
+  "fresh_reads": 10,
+  "stale_reads": 0,
+  "before_version": 100,
+  "samples": [
+    {
+      "version": 101,
+      "source": "mysql"
+    },
+    {
+      "version": 102,
+      "source": "mysql"
+    },
+    {
+      "version": 103,
+      "source": "mysql"
+    },
+    {
+      "version": 104,
+      "source": "mysql"
+    },
+    {
+      "version": 105,
+      "source": "mysql"
+    },
+    {
+      "version": 106,
+      "source": "mysql"
+    },
+    {
+      "version": 107,
+      "source": "mysql"
+    },
+    {
+      "version": 108,
+      "source": "mysql"
+    },
+    {
+      "version": 109,
+      "source": "mysql"
+    },
+    {
+      "version": 110,
+      "source": "mysql"
+    }
+  ],
+  "scope": "Redis outage only. AI provider failover not implemented or claimed."
+}

@@ -1,0 +1,9 @@
+{
+  "login": true,
+  "income_and_expense_saved": true,
+  "expense_filter": true,
+  "zero_amount_blocked_by_browser": true,
+  "mobile_no_horizontal_overflow": true,
+  "page_errors": [],
+  "scope": "Chromium desktop 1440px and mobile viewport 390px; synthetic user104"
+}

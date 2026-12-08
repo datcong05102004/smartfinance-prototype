@@ -1,0 +1,3 @@
+{"BlockIO":"0B / 233kB","CPUPerc":"49.78%","Container":"smartfinance-ch5-core1-1","ID":"28e7f04b4862","MemPerc":"0.38%","MemUsage":"60.34MiB / 15.52GiB","Name":"smartfinance-ch5-core1-1","NetIO":"5.24MB / 6.63MB","PIDs":"13"}
+{"BlockIO":"0B / 213kB","CPUPerc":"56.32%","Container":"smartfinance-ch5-core2-1","ID":"d5151dc2d7ac","MemPerc":"0.38%","MemUsage":"59.82MiB / 15.52GiB","Name":"smartfinance-ch5-core2-1","NetIO":"5.06MB / 6.37MB","PIDs":"14"}
+{"BlockIO":"65.5kB / 91.4MB","CPUPerc":"52.05%","Container":"smartfinance-ch5-mysql-1","ID":"c8a6e126f4a0","MemPerc":"2.76%","MemUsage":"438.6MiB / 15.52GiB","Name":"smartfinance-ch5-mysql-1","NetIO":"11MB / 7.61MB","PIDs":"106"}

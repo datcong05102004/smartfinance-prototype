@@ -1,0 +1,53 @@
+name: smartfinance-ch5
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-demo-root-only}
+      MYSQL_DATABASE: smartfinance
+      MYSQL_USER: finance
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-local-demo-db-only}
+    ports: ["127.0.0.1:13316:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD -e 'SELECT 1' --silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:16389:6379"]
+  init:
+    build: .
+    image: smartfinance-ch5-core:1.0
+    command: ["python", "-m", "core.seed"]
+    environment: &env
+      DATABASE_URL: mysql+pymysql://finance:${MYSQL_PASSWORD:-local-demo-db-only}@mysql:3306/smartfinance?charset=utf8mb4
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-local-demo-signing-key-at-least-32-characters}
+      ENABLE_TEST_HOOKS: ${ENABLE_TEST_HOOKS:-0}
+    depends_on:
+      mysql: {condition: service_healthy}
+  core1:
+    image: smartfinance-ch5-core:1.0
+    environment:
+      <<: *env
+      INSTANCE_ID: core1
+    depends_on:
+      init: {condition: service_completed_successfully}
+  core2:
+    image: smartfinance-ch5-core:1.0
+    environment:
+      <<: *env
+      INSTANCE_ID: core2
+    depends_on:
+      init: {condition: service_completed_successfully}
+  web:
+    image: nginx:alpine
+    ports: ["127.0.0.1:18085:80"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on: [core1,core2]
+volumes:
+  mysql_data:
